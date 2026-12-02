@@ -1726,10 +1726,32 @@ body.compact #panel {
   border-radius: 0;
 }
 
-/* Compact has room for one control at that corner, and the fold button is the one that
- * matters: a running turn is stopped from the full panel, one click away. */
+/* Compact keeps the stop reachable. It rides just inside the fold button, and the caret
+ * padding grows by its width so the two never sit on top of the text. */
 body.compact #stop {
-  display: none !important;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  top: 50%;
+  margin-top: -13px;
+  left: 54px;
+  right: auto;
+}
+
+body.compact.expand-right #stop {
+  left: auto;
+  right: 54px;
+}
+
+/* While a turn runs the caret starts after both controls. */
+body.compact.running #prompt {
+  padding-left: 86px;
+}
+
+body.compact.expand-right.running #prompt {
+  padding-left: 8px;
+  padding-right: 86px;
 }
 /* The pill itself is #panel::after, which already spans the panel: drawing a second one on
  * #composer is what produced the doubled edge the compact mode was showing. */
