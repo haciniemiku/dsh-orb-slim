@@ -1,0 +1,13 @@
+# The floating ball is a second view onto a Session the main window already owns.
+#
+# No agent preset is inserted and no plugin is registered for the ball: it mirrors the
+# Session the main window currently shows, so there is one Agent, one Session, and two
+# interfaces. Nothing here creates a second context or a background worker.
+
+- insert:
+    - id: orb-host
+      name: 'dsh-orb/host'
+      config:
+        autoStart: true
+    - id: ui-settings-orb
+      name: dsh-orb
